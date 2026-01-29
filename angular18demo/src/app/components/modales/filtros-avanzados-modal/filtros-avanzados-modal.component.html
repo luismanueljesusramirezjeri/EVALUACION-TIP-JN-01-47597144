@@ -1,0 +1,227 @@
+<div class="modal" [class.show]="showModal" [style.display]="showModal ? 'block' : 'none'" tabindex="-1">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content">
+      
+
+      <div class="modal-header bg-dark text-white">
+        <h5 class="modal-title">
+          <i class="bi bi-funnel me-2"></i>
+          Filtros Avanzados
+          <span *ngIf="filtrosActivos" class="badge bg-warning ms-2">{{ obtenerConteoFiltros() }}</span>
+        </h5>
+        <button type="button" class="btn-close btn-close-white" (click)="cerrarModal()"></button>
+      </div>
+
+      <div class="modal-body">
+        
+
+        <div class="alert alert-info mb-4">
+          <i class="bi bi-info-circle me-2"></i>
+          <strong>Filtros Avanzados:</strong> Configura criterios específicos de cada producto.
+        </div>
+        
+        <form [formGroup]="filtrosForm">
+          <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+              <h6 class="mb-0">
+                <i class="bi bi-card-text me-2"></i>
+                Identificación del Producto
+              </h6>
+            </div>
+            <div class="card-body">
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label for="filtroId" class="form-label fw-bold">ID del Producto</label>
+                  <input 
+                    type="text" 
+                    class="form-control" 
+                    id="filtroId" 
+                    formControlName="id"
+                    placeholder="Ej: 1, 5, 10">
+                  <div class="form-text">Búsqueda exacta por ID</div>
+                </div>
+                
+                <div class="col-md-6 mb-3">
+                  <label for="filtroNombre" class="form-label fw-bold">Nombre del Producto</label>
+                  <input 
+                    type="text" 
+                    class="form-control" 
+                    id="filtroNombre" 
+                    formControlName="nombre"
+                    placeholder="Ej: Laptop, Mouse">
+                  <div class="form-text">Búsqueda parcial del nombre</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="card mb-4">
+            <div class="card-header bg-success text-white">
+              <h6 class="mb-0">
+                <i class="bi bi-file-text me-2"></i>
+                Descripción del Producto
+              </h6>
+            </div>
+            <div class="card-body">
+              <div class="row">
+                <div class="col-md-12 mb-3">
+                  <label for="filtroDescripcion" class="form-label fw-bold">Descripción</label>
+                  <input 
+                    type="text" 
+                    class="form-control" 
+                    id="filtroDescripcion" 
+                    formControlName="descripcion"
+                    placeholder="Buscar en descripción...">
+                  <div class="form-text">Búsqueda en el contenido de la descripción</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="card mb-4">
+            <div class="card-header bg-warning text-dark">
+              <h6 class="mb-0">
+                <i class="bi bi-currency-dollar me-2"></i>
+                Rango de Precios
+              </h6>
+            </div>
+            <div class="card-body">
+              <div class="row align-items-end">
+                <div class="col-md-5 mb-3">
+                  <label for="filtroPrecioMin" class="form-label fw-bold">Precio Mínimo</label>
+                  <div class="input-group">
+                    <span class="input-group-text">S/</span>
+                    <input 
+                      type="number" 
+                      class="form-control" 
+                      id="filtroPrecioMin" 
+                      formControlName="precioMin"
+                      placeholder="0.00"
+                      step="0.01"
+                      min="0">
+                  </div>
+                </div>
+                
+                <div class="col-md-2 mb-3 text-center">
+                  <i class="bi bi-arrow-left-right fs-4 text-muted"></i>
+                </div>
+                
+                <div class="col-md-5 mb-3">
+                  <label for="filtroPrecioMax" class="form-label fw-bold">Precio Máximo</label>
+                  <div class="input-group">
+                    <span class="input-group-text">S/</span>
+                    <input 
+                      type="number" 
+                      class="form-control" 
+                      id="filtroPrecioMax" 
+                      formControlName="precioMax"
+                      placeholder="9999.00"
+                      step="0.01"
+                      min="0">
+                  </div>
+                </div>
+              </div>
+              
+              <div *ngIf="!validarRangoPrecio()" class="alert alert-danger mt-2">
+                <i class="bi bi-exclamation-triangle me-2"></i>
+                El precio mínimo no puede ser mayor al precio máximo
+              </div>
+            </div>
+          </div>
+          
+          <div class="card mb-4">
+            <div class="card-header bg-info text-white">
+              <h6 class="mb-0">
+                <i class="bi bi-boxes me-2"></i>
+                Nivel de Stock
+              </h6>
+            </div>
+            <div class="card-body">
+              <div class="row align-items-end">
+                <div class="col-md-5 mb-3">
+                  <label for="filtroStockMin" class="form-label fw-bold">Stock Mínimo</label>
+                  <input 
+                    type="number" 
+                    class="form-control" 
+                    id="filtroStockMin" 
+                    formControlName="stockMin"
+                    placeholder="0"
+                    min="0">
+                </div>
+                
+                <div class="col-md-2 mb-3 text-center">
+                  <i class="bi bi-arrow-left-right fs-4 text-muted"></i>
+                </div>
+                
+                <div class="col-md-5 mb-3">
+                  <label for="filtroStockMax" class="form-label fw-bold">Stock Máximo</label>
+                  <input 
+                    type="number" 
+                    class="form-control" 
+                    id="filtroStockMax" 
+                    formControlName="stockMax"
+                    placeholder="999"
+                    min="0">
+                </div>
+              </div>
+              
+
+              <div class="mt-3">
+                <label class="form-label fw-bold">Filtros Rápidos de Stock:</label>
+                <div class="btn-group d-flex" role="group">
+                  <button type="button" class="btn btn-outline-warning" (click)="filtrosForm.patchValue({stockMin: 1, stockMax: 5})">
+                    <i class="bi bi-exclamation-circle me-1"></i>
+                    Stock Bajo
+                  </button>
+                  <button type="button" class="btn btn-outline-success" (click)="filtrosForm.patchValue({stockMin: 6, stockMax: null})">
+                    <i class="bi bi-check-circle me-1"></i>
+                    Stock Disponible
+                  </button>
+                </div>
+              </div>
+              
+              <div *ngIf="!validarRangoStock()" class="alert alert-danger mt-2">
+                <i class="bi bi-exclamation-triangle me-2"></i>
+                El stock mínimo no puede ser mayor al stock máximo
+              </div>
+            </div>
+          </div>
+
+        </form>
+      </div>
+
+      <div class="modal-footer bg-light">
+        <div class="d-flex justify-content-between w-100">
+          <div class="d-flex align-items-center">
+            <span *ngIf="filtrosActivos" class="badge bg-success fs-6">
+              <i class="bi bi-funnel-fill me-1"></i>
+              {{ obtenerConteoFiltros() }} filtro(s) configurado(s)
+            </span>
+          </div>
+          
+          <div>
+            <button type="button" class="btn btn-outline-secondary me-2" (click)="limpiarFiltros()">
+              <i class="bi bi-arrow-clockwise me-1"></i>
+              Limpiar Filtros
+            </button>
+            <button type="button" class="btn btn-secondary me-2" (click)="cerrarModal()">
+              <i class="bi bi-x-lg me-1"></i>
+              Cancelar
+            </button>
+            <button 
+              type="button" 
+              class="btn btn-dark" 
+              (click)="aplicarFiltros()"
+              [disabled]="!validarRangoPrecio() || !validarRangoStock()">
+              <i class="bi bi-check-lg me-1"></i>
+              Aplicar Filtros
+            </button>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</div>
+
+<div *ngIf="showModal" class="modal-backdrop show"></div>

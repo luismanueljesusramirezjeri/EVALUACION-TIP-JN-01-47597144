@@ -1,0 +1,221 @@
+
+<div class="container-fluid mt-4">
+  <div class="row">
+    <div class="col-12">
+      
+      <div class="d-flex justify-content-start align-items-center mb-4">
+        <div>
+          <h2 class="text-primary mb-1">
+            <i class="bi bi-boxes me-2"></i>
+            Inventario de Productos
+          </h2>
+          <p class="text-muted mb-0">Gestiona tu catálogo de productos</p>
+        </div>
+      </div>
+
+      <div class="row mb-4">
+        <div class="col-md-8 mx-auto">
+          <div class="input-group">
+            <span class="input-group-text">
+              <i class="bi bi-search"></i>
+            </span>
+            <input 
+              type="text" 
+              class="form-control" 
+              placeholder="Buscar productos por nombre..." 
+              [(ngModel)]="terminoBusqueda"
+              (input)="buscarProductos()"
+              [disabled]="buscando">
+            <button 
+              *ngIf="terminoBusqueda" 
+              class="btn btn-outline-secondary" 
+              type="button" 
+              (click)="limpiarBusqueda()"
+              title="Limpiar búsqueda">
+              <i class="bi bi-x-lg"></i>
+            </button>
+          </div>
+          
+
+          <small class="text-muted mt-1 d-block" *ngIf="terminoBusqueda || tienesFiltrosActivos">
+            <i class="bi bi-info-circle me-1"></i>
+            Mostrando {{ productosFiltrados.length }} de {{ productos.length }} productos
+            <span *ngIf="tienesFiltrosActivos" class="badge bg-primary ms-2">
+              <i class="bi bi-funnel-fill me-1"></i>
+              {{ getContadorFiltrosActivos() }} filtro(s) activo(s)
+            </span>
+            <button 
+              *ngIf="tienesFiltrosActivos" 
+              class="btn btn-link btn-sm text-decoration-none ms-2 p-0" 
+              (click)="limpiarFiltrosAvanzados()"
+              title="Limpiar filtros avanzados">
+              <i class="bi bi-x-circle text-danger"></i>
+              Limpiar filtros
+            </button>
+          </small>
+        </div>
+      </div>
+
+  
+      <div *ngIf="loading" class="text-center py-5">
+        <div class="spinner-border text-primary" role="status"></div>
+        <p class="mt-3 text-muted">Cargando productos...</p>
+      </div>
+
+      <div *ngIf="error && !loading" class="alert alert-danger" role="alert">
+        <i class="bi bi-exclamation-triangle me-2"></i>
+        {{ error }}
+      </div>
+
+      <div *ngIf="!loading && productos.length === 0 && !error" class="text-center py-5">
+        <i class="bi bi-inbox fs-1 text-muted d-block mb-3"></i>
+        <h4 class="text-muted">No hay productos en el inventario</h4>
+        <p class="text-muted">Comienza agregando tu primer producto</p>
+        <button class="btn btn-primary mt-3" (click)="abrirModalNuevoProducto()">
+          <i class="bi bi-plus-circle me-1"></i>
+          Crear Primer Producto
+        </button>
+      </div>
+
+      <div class="table-responsive" *ngIf="!loading && productos.length > 0">
+        <table class="table table-hover align-middle">
+          <thead class="table-dark">
+            <tr>
+              <th>ID</th>
+              <th>Producto</th>
+              <th>Descripción</th>
+              <th class="text-end">Precio</th>
+              <th class="text-center">Stock</th>
+              <th class="text-center">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngIf="!loading && productos.length > 0 && productosFiltrados.length === 0">
+              <td colspan="9" class="text-center py-5 text-muted">
+                <i class="bi bi-search fs-1 d-block mb-2"></i>
+                <span>No se encontraron productos que coincidan con "{{ terminoBusqueda }}"</span>
+                <br>
+                <button class="btn btn-sm btn-outline-primary mt-2" (click)="limpiarBusqueda()">
+                  <i class="bi bi-arrow-clockwise me-1"></i>
+                  Mostrar todos los productos
+                </button>
+              </td>
+            </tr>
+            <tr *ngFor="let producto of productosFiltrados" [class.table-secondary]="!producto.cantidad">
+              <td>{{ producto.id }}</td>
+              <td class="fw-medium">{{ producto.nombre }}</td>
+              <td class="text-muted small">{{ producto.descripcion }}</td>
+              <td class="text-end">
+                S/ {{ producto.precio | number:'1.2-2' }}
+              </td>
+              <td [class]="getStockClass(producto.cantidad || 0)" class="text-center">
+                {{ producto.cantidad || 0 }} unidades
+              </td>
+              <td>
+                <div class="btn-group" role="group">
+                  <button class="btn btn-outline-primary btn-sm" title="Editar" (click)="abrirModalEditarProducto(producto)">
+                    <i class="bi bi-pencil"></i>
+                  </button>
+                  <button class="btn btn-outline-info btn-sm" title="Ver detalles" (click)="abrirModalVerProducto(producto)">
+                    <i class="bi bi-eye"></i>
+                  </button>
+                  <button class="btn btn-outline-danger btn-sm" 
+                          title="Eliminar" 
+                          (click)="eliminarProducto(producto)" 
+                          [disabled]="!producto.id">
+                    <i class="bi bi-trash"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="d-flex justify-content-between align-items-center mt-3" *ngIf="totalPaginas > 0">
+          <div class="text-muted small">
+            <i class="bi bi-info-circle me-1"></i>
+            Mostrando página {{ paginaActual + 1 }} de {{ totalPaginas }} 
+            ({{ totalElementos }} productos en total)
+          </div>
+          
+          <nav aria-label="Paginación de productos">
+            <ul class="pagination pagination-sm mb-0">
+              <li class="page-item" [class.disabled]="esPrimeraPagina">
+                <button class="page-link" (click)="irAPagina(0)" [disabled]="esPrimeraPagina" title="Primera página">
+                  <i class="bi bi-chevron-double-left"></i>
+                </button>
+              </li>
+              <li class="page-item" [class.disabled]="esPrimeraPagina">
+                <button class="page-link" (click)="paginaAnterior()" [disabled]="esPrimeraPagina" title="Página anterior">
+                  <i class="bi bi-chevron-left"></i>
+                </button>
+              </li>
+              
+              <li class="page-item" *ngFor="let pagina of getPaginasVisibles()" [class.active]="pagina === paginaActual">
+                <button class="page-link" (click)="irAPagina(pagina)">
+                  {{ pagina + 1 }}
+                </button>
+              </li>
+              
+              <li class="page-item" [class.disabled]="esUltimaPagina">
+                <button class="page-link" (click)="paginaSiguiente()" [disabled]="esUltimaPagina" title="Página siguiente">
+                  <i class="bi bi-chevron-right"></i>
+                </button>
+              </li>
+              <li class="page-item" [class.disabled]="esUltimaPagina">
+                <button class="page-link" (click)="irAPagina(totalPaginas - 1)" [disabled]="esUltimaPagina" title="Última página">
+                  <i class="bi bi-chevron-double-right"></i>
+                </button>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+
+      <div class="row mt-4">
+        <div class="col-md-6">
+          <div class="card border-primary">
+            <div class="card-body text-center">
+              <h5 class="card-title text-primary">{{ getTotalProductos() }}</h5>
+              <p class="card-text small mb-0">Total Productos de la página</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card border-warning">
+            <div class="card-body text-center">
+              <h5 class="card-title text-warning">{{ getProductosStockBajo() }}</h5>
+              <p class="card-text small mb-0">Stock Bajo</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<app-crear-producto-modal 
+  [showModal]="showCreateModal"
+  (modalClosed)="cerrarModalCrear()"
+  (productoCreado)="onProductoCreado()">
+</app-crear-producto-modal>
+
+<app-editar-producto-modal 
+  [showModal]="showEditModal"
+  [editingProduct]="editingProduct"
+  (modalClosed)="cerrarModalEditar()"
+  (productoActualizado)="onProductoActualizado()">
+</app-editar-producto-modal>
+
+<app-ver-producto-modal 
+  [showModal]="showViewModal"
+  [producto]="viewingProduct"
+  (modalClosed)="cerrarModalVer()">
+</app-ver-producto-modal>
+
+<app-filtros-avanzados-modal 
+  [showModal]="showFiltrosModal"
+  (modalClosed)="cerrarModalFiltros()"
+  (filtrosAplicados)="aplicarFiltrosAvanzados($event)">
+</app-filtros-avanzados-modal>

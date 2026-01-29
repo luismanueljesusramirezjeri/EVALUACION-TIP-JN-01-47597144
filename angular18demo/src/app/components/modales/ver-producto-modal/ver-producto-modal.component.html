@@ -1,0 +1,138 @@
+<div class="modal" [class.show]="showModal" [style.display]="showModal ? 'block' : 'none'" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      
+      <div class="modal-header bg-info text-white">
+        <h5 class="modal-title">
+          <i class="bi bi-eye me-2"></i>
+          Detalles del Producto
+        </h5>
+        <button type="button" class="btn-close btn-close-white" (click)="cerrarModal()"></button>
+      </div>
+
+      <div class="modal-body" *ngIf="producto">
+        
+        <div class="card border-0 shadow-sm mb-4">
+          <div class="card-header bg-light">
+            <div class="row align-items-center">
+              <div class="col">
+                <h4 class="mb-0 text-primary">
+                  <i class="bi bi-box-seam me-2"></i>
+                  {{ producto.nombre }}
+                </h4>
+              </div>
+            </div>
+          </div>
+          
+          <div class="card-body">
+            <div class="row mb-4">
+              <div class="col-md-6">
+                <h6 class="text-muted text-uppercase fw-bold mb-3">
+                  <i class="bi bi-info-circle me-1"></i>
+                  Información Básica
+                </h6>
+                
+                <div class="info-item mb-3">
+                  <small class="text-muted d-block">ID del Producto</small>
+                  <span class="h5 mb-0">#{{ producto.id }}</span>
+                </div>
+              </div>
+              
+              <div class="col-md-6">
+                <h6 class="text-muted text-uppercase fw-bold mb-3">
+                  <i class="bi bi-cash-stack me-1"></i>
+                  Información Comercial
+                </h6>
+                
+                <div class="info-item mb-3">
+                  <small class="text-muted d-block">Precio Unitario</small>
+                  <span class="h4 mb-0 text-success">
+                    S/ {{ producto.precio | number:'1.2-2' }}
+                  </span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="row mb-4">
+              <div class="col-12">
+                <h6 class="text-muted text-uppercase fw-bold mb-3">
+                  <i class="bi bi-boxes me-1"></i>
+                  Información del Stock
+                </h6>
+                
+                <div class="alert" [class]="'alert-' + getStockInfo(producto.cantidad || 0).class" role="alert">
+                  <div class="row align-items-center">
+                    <div class="col-auto">
+                      <i class="bi fs-3" [class]="'bi-' + getStockInfo(producto.cantidad || 0).icon"></i>
+                    </div>
+                    <div class="col">
+                      <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                          <h5 class="mb-1">{{ getStockInfo(producto.cantidad || 0).text }}</h5>
+                          <p class="mb-0">Cantidad disponible en el inventario</p>
+                        </div>
+                        <div class="text-end">
+                          <span class="display-6 fw-bold">{{ producto.cantidad || 0 }}</span>
+                          <small class="d-block text-muted">unidades</small>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="row">
+              <div class="col-12">
+                <h6 class="text-muted text-uppercase fw-bold mb-3">
+                  <i class="bi bi-file-text me-1"></i>
+                  Descripción del Producto
+                </h6>
+                <div class="card bg-light border-0">
+                  <div class="card-body">
+                    <p class="mb-0 text-dark" [class.text-muted]="!producto.descripcion" [class.fst-italic]="!producto.descripcion">
+                      {{ producto.descripcion || 'No se ha proporcionado una descripción para este producto.' }}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <div class="card bg-primary text-white">
+              <div class="card-body text-center">
+                <i class="bi bi-calendar3 display-6 mb-2"></i>
+                <h6 class="card-title">Producto Registrado</h6>
+                <p class="card-text small mb-0">Con éxito</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-md-6 mb-3">
+            <div class="card bg-success text-white">
+              <div class="card-body text-center">
+                <i class="bi bi-graph-up-arrow display-6 mb-2"></i>
+                <h6 class="card-title">Estado del Sistema</h6>
+                <p class="card-text small mb-0">Inventario actualizado</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="cerrarModal()">
+          <i class="bi bi-x-lg me-1"></i>
+          Cerrar
+        </button>
+      </div>
+      
+    </div>
+  </div>
+</div>
+
+<div *ngIf="showModal" class="modal-backdrop show"></div>

@@ -1,0 +1,62 @@
+.modal-backdrop.show {
+  opacity: 0.6;
+}
+
+.card {
+  border: none;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  transform: translateY(-1px);
+}
+
+.card-header {
+  border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+  font-weight: 600;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+
+.btn-group .btn {
+  flex: 1;
+}
+
+.alert {
+  border: none;
+  border-radius: 0.75rem;
+}
+
+.badge {
+  font-size: 0.75rem;
+}
+
+.modal-xl {
+  max-width: 1200px;
+}
+
+.form-text {
+  font-size: 0.875rem;
+  color: #6c757d;
+  margin-top: 0.25rem;
+}
+
+.modal-footer {
+  border-top: 2px solid #dee2e6;
+}
+
+.input-group-text {
+  font-weight: 600;
+}
+
+.btn-outline-danger:hover,
+.btn-outline-warning:hover,
+.btn-outline-success:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}

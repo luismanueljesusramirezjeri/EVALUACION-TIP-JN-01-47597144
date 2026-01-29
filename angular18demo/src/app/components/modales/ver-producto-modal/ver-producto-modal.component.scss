@@ -1,0 +1,48 @@
+.info-item {
+  padding: 0.75rem 1rem;
+  background-color: #f8f9fa;
+  border-radius: 0.5rem;
+  border-left: 4px solid #0d6efd;
+  transition: all 0.3s ease;
+}
+
+.info-item:hover {
+  background-color: #e9ecef;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.badge {
+  font-size: 0.875rem !important;
+}
+
+.card {
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15) !important;
+}
+
+.modal-backdrop.show {
+  opacity: 0.5;
+}
+
+.display-6 {
+  font-size: 2.5rem;
+  font-weight: 600;
+}
+
+.alert {
+  border: none;
+  border-radius: 1rem;
+}
+
+.card-header {
+  border-bottom: 3px solid #dee2e6;
+}
+
+.text-uppercase {
+  letter-spacing: 0.1rem;
+}

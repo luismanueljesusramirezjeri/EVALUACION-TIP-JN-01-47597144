@@ -1,0 +1,73 @@
+POSTULACIÓN – DESARROLLADOR
+
+INSTRUCCIONES DE INSTALACIÓN
+El sistema está desarrollado utilizando Java JDK 8 y Angular 18.
+
+========================
+BACKEND – SPRING BOOT
+========================
+
+1. BASE DE DATOS
+Crear la base de datos en MySQL Workbench:
+
+CREATE DATABASE bdproducto;
+USE bdproducto;
+
+2. TECNOLOGÍAS USADAS
+
+- Java JDK 8
+- Spring Boot 2.7.18 (compatible con JDK 8)
+- MySQL
+- Spring Data JPA
+
+3. CONFIGURACIÓN DEL JDK 8 (EN CASO DE PROBLEMAS)
+
+Si se tiene instalado un JDK más moderno y hay conflictos:
+
+1) Ir a Configuración avanzada del sistema
+2) Entrar a Variables de entorno
+3) En Variables del sistema crear una nueva:
+- Nombre: JAVA_HOME
+- Valor: Ruta del JDK 8
+4) Editar la variable Path:
+- Agregar la ruta del JDK 8
+- Colocarla en primer lugar
+- Eliminar rutas de otros JDK para evitar conflictos
+
+4. CONFIGURACIÓN DE LA BASE DE DATOS
+
+Verificar el archivo application.properties y configurar las credenciales:
+
+spring.datasource.username=root
+spring.datasource.password=
+(colocar su usuario y contraseña de MySQL)
+
+5. PUERTO DEL SERVIDOR
+
+Puede cambiar el puerto si ya está en uso:
+server.port=9099
+
+6. EJECUCIÓN DEL BACKEND
+
+- Ejecutar el proyecto desde RUN
+- Spring Boot generará automáticamente las tablas en la base de datos bdproducto
+
+
+========================
+FRONTEND – ANGULAR
+========================
+
+1. INSTALAR ANGULAR 18
+npm install -g @angular/cli@18
+2. INSTALAR DEPENDENCIAS DEL PROYECTO
+
+Dentro del proyecto ejecutar:
+npm install
+
+3. EJECUTAR EL FRONTEND
+
+ng serve
+
+La aplicación estará disponible en:
+
+http://localhost:4200
